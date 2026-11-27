@@ -1,1 +1,230 @@
 Modifing changes
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\HP> cd D:\GitHub\myfirstgithub
+PS D:\GitHub\myfirstgithub> pwd
+
+Path
+----
+D:\GitHub\myfirstgithub
+
+
+PS D:\GitHub\myfirstgithub> ls
+
+
+    Directory: D:\GitHub\myfirstgithub
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        27-11-2026     21:06              0 hello.txt
+
+
+PS D:\GitHub\myfirstgithub> git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   hello.txt
+
+PS D:\GitHub\myfirstgithub> git commit -m "first-commit"
+[master (root-commit) 2b6daa1] first-commit
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 hello.txt
+PS D:\GitHub\myfirstgithub> git status
+On branch master
+nothing to commit, working tree clean
+PS D:\GitHub\myfirstgithub> git log
+commit 2b6daa1887f7a1e3d4d5795737817c25f8432f62 (HEAD -> master)
+Author: AhefazSheikh1 <ahefaz113@gmail.com>
+Date:   Fri Nov 27 21:12:39 2026 +0530
+
+    first-commit
+PS D:\GitHub\myfirstgithub> git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+PS D:\GitHub\myfirstgithub> git add .
+PS D:\GitHub\myfirstgithub> git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   hello.txt
+
+PS D:\GitHub\myfirstgithub> git log
+commit 2b6daa1887f7a1e3d4d5795737817c25f8432f62 (HEAD -> master)
+Author: AhefazSheikh1 <ahefaz113@gmail.com>
+Date:   Fri Nov 27 21:12:39 2026 +0530
+
+    first-commit
+PS D:\GitHub\myfirstgithub> git log --oneline
+2b6daa1 (HEAD -> master) first-commit
+PS D:\GitHub\myfirstgithub> git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   hello.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   hello.txt
+
+PS D:\GitHub\myfirstgithub> git restore .
+PS D:\GitHub\myfirstgithub> git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   hello.txt
+
+PS D:\GitHub\myfirstgithub> git remote add origin https://github.com/AhefazSheikh1/github-f.git
+PS D:\GitHub\myfirstgithub> git branch -M main
+PS D:\GitHub\myfirstgithub> git push -u origin main
+info: please complete authentication in your browser...
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 213 bytes | 213.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/AhefazSheikh1/github-f.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+PS D:\GitHub\myfirstgithub> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   hello.txt
+
+PS D:\GitHub\myfirstgithub> git commit -am "message"
+[main fa8f6d8] message
+ 1 file changed, 1 insertion(+)
+PS D:\GitHub\myfirstgithub> gir status
+gir : The term 'gir' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ gir status
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (gir:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\GitHub\myfirstgithub> git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+PS D:\GitHub\myfirstgithub> git push
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Writing objects: 100% (3/3), 259 bytes | 259.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/AhefazSheikh1/github-f.git
+   2b6daa1..fa8f6d8  main -> main
+PS D:\GitHub\myfirstgithub> git switch -c feature
+Switched to a new branch 'feature'
+PS D:\GitHub\myfirstgithub> git status
+On branch feature
+nothing to commit, working tree clean
+PS D:\GitHub\myfirstgithub> git add feature.txt
+PS D:\GitHub\myfirstgithub> git status
+On branch feature
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   feature.txt
+
+PS D:\GitHub\myfirstgithub> git push
+fatal: The current branch feature has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin feature
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+PS D:\GitHub\myfirstgithub> git status
+On branch feature
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   feature.txt
+
+PS D:\GitHub\myfirstgithub> git commit -m "new-branch-feature"
+[feature cfcd3c8] new-branch-feature
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 feature.txt
+PS D:\GitHub\myfirstgithub> git branch
+* feature
+  main
+PS D:\GitHub\myfirstgithub> git branch -r
+  origin/main
+PS D:\GitHub\myfirstgithub> git push
+fatal: The current branch feature has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin feature
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+PS D:\GitHub\myfirstgithub>  git push --set-upstream origin feature
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 282 bytes | 282.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote:
+remote: Create a pull request for 'feature' on GitHub by visiting:
+remote:      https://github.com/AhefazSheikh1/github-f/pull/new/feature
+remote:
+To https://github.com/AhefazSheikh1/github-f.git
+ * [new branch]      feature -> feature
+branch 'feature' set up to track 'origin/feature'.
+PS D:\GitHub\myfirstgithub> git branch -r
+  origin/feature
+  origin/main
+PS D:\GitHub\myfirstgithub> git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+PS D:\GitHub\myfirstgithub> git switch feature
+Switched to branch 'feature'
+Your branch is up to date with 'origin/feature'.
+PS D:\GitHub\myfirstgithub> git branch
+* feature
+  main
+PS D:\GitHub\myfirstgithub> git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+PS D:\GitHub\myfirstgithub> git mearge feature
+git: 'mearge' is not a git command. See 'git --help'.
+
+The most similar command is
+        merge
+PS D:\GitHub\myfirstgithub> git merge feature
+Updating fa8f6d8..cfcd3c8
+Fast-forward
+ feature.txt | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 feature.txt
+PS D:\GitHub\myfirstgithub> git branch
+  feature
+* main
+PS D:\GitHub\myfirstgithub> git switch feature
+Switched to branch 'feature'
+Your branch is up to date with 'origin/feature'.
+PS D:\GitHub\myfirstgithub> git status
+On branch feature
+Your branch is up to date with 'origin/feature'.
+
+nothing to commit, working tree clean
+PS D:\GitHub\myfirstgithub> git branch -r
+  origin/feature
+  origin/main
+PS D:\GitHub\myfirstgithub>
